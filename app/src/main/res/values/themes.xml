@@ -1,0 +1,4 @@
+<resources>
+
+    <style name="Theme.AirysDarkLauncher" parent="Theme.MaterialComponents.Light" />
+</resources>

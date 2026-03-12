@@ -1,0 +1,112 @@
+Fix a Gradle build error in the OpenNova Android launcher project.
+
+Error:
+
+Cannot add extension with name "kotlin", as there is an extension already registered with that name.
+
+This indicates the Kotlin plugin is being applied more than once.
+
+Your task is to audit the Gradle configuration and remove duplicate Kotlin plugin declarations.
+
+Do not regenerate the project.
+
+Return corrected Gradle files.
+
+Rules:
+
+• do not create new modules
+• keep existing dependencies
+• ensure Gradle sync succeeds
+
+---
+
+STEP 1 — CHECK ROOT build.gradle
+
+Inspect the root project build.gradle.
+
+Ensure Kotlin plugin is declared only once.
+
+Correct example:
+
+plugins {
+    id "org.jetbrains.kotlin.android" version "2.1.0" apply false
+}
+
+Remove any duplicate Kotlin plugin declarations.
+
+---
+
+STEP 2 — CHECK APP MODULE build.gradle
+
+Inspect:
+
+app/build.gradle
+
+Ensure only one Kotlin plugin is applied.
+
+Correct configuration:
+
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+}
+
+Remove any of the following if present:
+
+apply plugin: "kotlin-android"
+apply plugin: "kotlin"
+
+The Kotlin plugin must not be applied twice.
+
+---
+
+STEP 3 — CHECK settings.gradle
+
+Verify plugin management does not duplicate Kotlin plugin definitions.
+
+Correct example:
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+Do not declare the Kotlin plugin here again if already declared in root build.gradle.
+
+---
+
+STEP 4 — REMOVE LEGACY APPLY STATEMENTS
+
+Search the entire project for:
+
+apply plugin: "kotlin-android"
+apply plugin: "kotlin"
+
+Remove them if the plugins block is already used.
+
+Modern Gradle should use only the "plugins {}" block.
+
+---
+
+STEP 5 — VERIFY BUILD
+
+Ensure the project builds successfully using:
+
+./gradlew clean build
+
+Gradle sync must complete without the Kotlin extension conflict.
+
+---
+
+RESULT
+
+The project must contain only one Kotlin plugin declaration per module.
+
+Return the corrected:
+
+• root build.gradle
+• app/build.gradle
+• settings.gradle (if needed)
